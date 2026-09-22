@@ -1,0 +1,15 @@
+1000 users, 45 days, 1800000 messages, 1615307 opened (90%), TTL 30 days unopened
+
+store                               send      open    expire     fetch  fetch p50  fetch p99
+SQLite, one txn per op           40.791s   30.907s     785ms    3.973s     45.1µs     68.7µs
+SQLite, one txn per hour         14.832s   10.887s   15.149s     5.04s     57.5µs     81.9µs
+segments, no compaction           3.209s    2.161s      31ms    1.414s     14.7µs       35µs
+segments, compact <50% live       2.795s    2.077s    1.173s    1.173s     13.4µs     20.5µs
+segments, compact <25% live       2.901s     2.11s     409ms    1.281s     13.6µs     21.5µs
+
+store                           peak disk   avg disk   avg live      written   compaction   recovery
+SQLite, one txn per op              88 MB      58 MB      33 MB            -            -          -
+SQLite, one txn per hour           106 MB      74 MB      33 MB            -            -          -
+segments, no compaction            535 MB     347 MB      33 MB       779 MB         0 MB 171ms (124631 msgs)
+segments, compact <50% live         82 MB      51 MB      33 MB      1355 MB       576 MB 27ms (124631 msgs)
+segments, compact <25% live         82 MB      52 MB      33 MB       988 MB       209 MB 29ms (124631 msgs)
